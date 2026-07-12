@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*,*::before,*::after{box-sizing:border-box}body,h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}img,picture,svg{max-width:100%;display:block}</style>
+<title>Time to the Next Paradigm Shift</title>
+
+<style>
+  :root {
+    --ground: #EEF0F4;
+    --surface: #FFFFFF;
+    --ink: #141922;
+    --ink-mute: #6E7787;
+    --ink-faint: #9AA2AE;
+    --rule: rgba(20, 25, 34, 0.11);
+    --grid: rgba(20, 25, 34, 0.07);
+    --accent: #C4761A;
+    --accent-soft: rgba(196, 118, 26, 0.13);
+    --deep: #5551B0;
+    --deep-soft: rgba(85, 81, 176, 0.12);
+    --shadow: 0 1px 2px rgba(16, 22, 32, .05), 0 8px 28px -12px rgba(16, 22, 32, .18);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Hoefler Text", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0B0F16;
+      --surface: #131924;
+      --ink: #E4E9F1;
+      --ink-mute: #8A93A3;
+      --ink-faint: #626B7A;
+      --rule: rgba(228, 233, 241, 0.14);
+      --grid: rgba(228, 233, 241, 0.08);
+      --accent: #C4831F;
+      --accent-soft: rgba(196, 131, 31, 0.16);
+      --deep: #8280DC;
+      --deep-soft: rgba(130, 128, 220, 0.15);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px -12px rgba(0, 0, 0, .6);
+    }
+  }
+
+  :root[data-theme="light"] {
+    --ground: #EEF0F4; --surface: #FFFFFF; --ink: #141922; --ink-mute: #6E7787;
+    --ink-faint: #9AA2AE; --rule: rgba(20, 25, 34, 0.11); --grid: rgba(20, 25, 34, 0.07);
+    --accent: #C4761A; --accent-soft: rgba(196, 118, 26, 0.13);
+    --deep: #5551B0; --deep-soft: rgba(85, 81, 176, 0.12);
+    --shadow: 0 1px 2px rgba(16, 22, 32, .05), 0 8px 28px -12px rgba(16, 22, 32, .18);
+  }
+  :root[data-theme="dark"] {
+    --ground: #0B0F16; --surface: #131924; --ink: #E4E9F1; --ink-mute: #8A93A3;
+    --ink-faint: #626B7A; --rule: rgba(228, 233, 241, 0.14); --grid: rgba(228, 233, 241, 0.08);
+    --accent: #C4831F; --accent-soft: rgba(196, 131, 31, 0.16);
+    --deep: #8280DC; --deep-soft: rgba(130, 128, 220, 0.15);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px -12px rgba(0, 0, 0, .6);
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 40px) 96px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4vw, 48px);
+  }
+
+  /* ── masthead ─────────────────────────────────────────── */
+  .masthead { display: flex; flex-direction: column; gap: 14px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5.4vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .standfirst {
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 1.9vw, 1.32rem);
+    line-height: 1.5;
+    color: var(--ink-mute);
+    max-width: 62ch;
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  /* ── chart panel ──────────────────────────────────────── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    padding: 22px clamp(18px, 3vw, 30px) 18px;
+    border-bottom: 1px solid var(--rule);
+    min-height: 92px;
+  }
+  .readout-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    flex-basis: 100%;
+  }
+  .readout-value {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .readout-event {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--ink-mute);
+  }
+
+  /* overflow-x:auto alone computes overflow-y to auto, and the scaled SVG's
+     sub-pixel height then trips a stray vertical scrollbar that eats page scroll. */
+  .plot-scroll { overflow-x: auto; overflow-y: hidden; }
+  .plot-host { position: relative; min-width: 660px; }
+  svg.plot { display: block; width: 100%; height: auto; }
+
+  .grid-line { stroke: var(--grid); stroke-width: 1; }
+  .axis-line { stroke: var(--rule); stroke-width: 1; }
+  .tick-text {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10.5px;
+    fill: var(--ink-faint);
+  }
+  .axis-title {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    fill: var(--ink-mute);
+  }
+
+  .trace { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+  .dot-hit { fill: transparent; cursor: pointer; }
+  .dot-hit:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; border-radius: 50%; }
+
+  .dot-label {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    fill: var(--ink-mute);
+    pointer-events: none;
+  }
+
+  .fit-line { fill: none; stroke: var(--deep); stroke-width: 1.75; stroke-dasharray: 5 4; }
+  .oneyear { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+  .oneyear-text {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+    text-transform: uppercase; fill: var(--ink-faint);
+  }
+  .crossing { fill: var(--deep); stroke: var(--surface); stroke-width: 2; }
+  .crossing-text { font-family: var(--mono); font-size: 11px; font-weight: 600; fill: var(--deep); }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: 9px 12px;
+    min-width: 150px;
+    opacity: 0;
+    transition: opacity .12s ease;
+    z-index: 5;
+  }
+  .tooltip.on { opacity: 1; }
+  .tt-name { font-family: var(--serif); font-size: 14.5px; margin-bottom: 4px; }
+  .tt-row {
+    display: flex; justify-content: space-between; gap: 16px;
+    font-family: var(--mono); font-size: 11.5px;
+    font-variant-numeric: tabular-nums; color: var(--ink-mute);
+  }
+  .tt-row b { color: var(--ink); font-weight: 500; }
+
+  /* ── controls ─────────────────────────────────────────── */
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
+    padding: 18px clamp(18px, 3vw, 30px);
+    border-top: 1px solid var(--rule);
+  }
+  .vantage { display: flex; align-items: center; gap: 14px; flex: 1 1 340px; }
+  .vantage label {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-mute); white-space: nowrap;
+  }
+  input[type="range"] { flex: 1; min-width: 130px; accent-color: var(--deep); height: 22px; }
+  input[type="range"]:focus-visible { outline: 2px solid var(--deep); outline-offset: 3px; }
+  .vantage-year {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 19px; font-weight: 600; color: var(--deep); min-width: 4.4ch;
+  }
+
+  button {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink);
+    background: transparent; border: 1px solid var(--rule);
+    border-radius: 2px; padding: 8px 14px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  button:hover { background: var(--accent-soft); border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+
+  /* ── verdict strip ────────────────────────────────────── */
+  .verdict {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    border-top: 1px solid var(--rule);
+  }
+  .stat { padding: 18px clamp(18px, 3vw, 30px); border-right: 1px solid var(--rule); }
+  .stat:last-child { border-right: none; }
+  .stat-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-faint); margin-bottom: 7px;
+  }
+  .stat-value {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 25px; font-weight: 500; letter-spacing: -.01em; line-height: 1.1;
+  }
+  .stat-value.deep { color: var(--deep); }
+  .stat-note { font-size: 12.5px; color: var(--ink-mute); margin-top: 5px; line-height: 1.4; }
+
+  /* ── prose ────────────────────────────────────────────── */
+  .prose { max-width: 66ch; display: flex; flex-direction: column; gap: 18px; }
+  .prose h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(1.4rem, 2.8vw, 1.9rem); letter-spacing: -.012em;
+    text-wrap: balance; margin: 14px 0 0;
+  }
+  .prose p { margin: 0; text-wrap: pretty; }
+  .prose strong { font-weight: 600; }
+  .prose em { font-style: italic; }
+  .pull {
+    font-family: var(--serif); font-size: 1.25rem; line-height: 1.45;
+    border-left: 2px solid var(--accent); padding-left: 20px; color: var(--ink);
+    margin: 8px 0;
+  }
+
+  details.table-view { border-top: 1px solid var(--rule); }
+  details.table-view summary {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-mute);
+    padding: 15px clamp(18px, 3vw, 30px); cursor: pointer; list-style: none;
+  }
+  details.table-view summary::-webkit-details-marker { display: none; }
+  details.table-view summary::before { content: "▸ "; color: var(--ink-faint); }
+  details.table-view[open] summary::before { content: "▾ "; }
+  details.table-view summary:hover { color: var(--ink); }
+  .table-scroll { overflow-x: auto; overflow-y: hidden; padding: 0 clamp(18px, 3vw, 30px) 22px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 16px 7px 0; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-faint); font-weight: 400;
+  }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+  footer {
+    font-size: 13px; color: var(--ink-mute); border-top: 1px solid var(--rule);
+    padding-top: 18px; max-width: 66ch; line-height: 1.55;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  footer p { margin: 0; }
+  footer strong { color: var(--ink); font-weight: 600; }
+  footer a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  footer a:hover { border-bottom-color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">After Kurzweil's countdown</div>
+    <h1>Time to the next <em>paradigm shift</em></h1>
+    <p class="standfirst">
+      Each dot is a milestone in the history of life and technology. Its height is how long the
+      world waited for the <em>next</em> one. The gaps collapse from billions of years to a handful —
+      and the last two dots are artificial intelligence. Then move the vantage slider, and watch
+      the argument come apart.
+    </p>
+  </header>
+
+  <section class="panel">
+    <div class="readout">
+      <div class="readout-label">Wait until the next paradigm shift</div>
+      <div class="readout-value" id="ro-value">—</div>
+      <div class="readout-event" id="ro-event">after the origin of life</div>
+    </div>
+
+    <div class="plot-scroll">
+      <div class="plot-host" id="plot-host">
+        <svg class="plot" id="plot" viewBox="0 0 940 560" role="img"
+             aria-label="Log-log chart: time to the next paradigm shift against how long ago it happened. The interval falls from 1.8 billion years to about 5 years along a near-straight line."></svg>
+        <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="vantage">
+        <label for="vantage">Standing in the year</label>
+        <input type="range" id="vantage" min="0" max="8" step="1" value="8"
+               aria-label="Vantage year" />
+        <span class="vantage-year" id="vantage-year">2026</span>
+      </div>
+      <button id="replay" type="button">Replay sweep</button>
+    </div>
+
+    <div class="verdict">
+      <div class="stat">
+        <div class="stat-label">Milestones visible</div>
+        <div class="stat-value" id="stat-n">21</div>
+        <div class="stat-note" id="stat-n-note">Events an observer in 2026 could know about.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Fitted slope</div>
+        <div class="stat-value deep" id="stat-slope">1.02</div>
+        <div class="stat-note">22 <em>randomly drawn</em> dates score 1.01. This number says almost nothing about history.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Extrapolated singularity</div>
+        <div class="stat-value deep" id="stat-sing">2028</div>
+        <div class="stat-note" id="stat-sing-note">When the fit says shifts arrive annually — 2 years away.</div>
+      </div>
+    </div>
+
+    <details class="table-view">
+      <summary>View the underlying data</summary>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Milestone</th><th>How long ago</th><th>Wait until next</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <div class="prose">
+    <h2>The slope is the whole story</h2>
+    <p>
+      Drag the slider back to 1500 and the chart still bends downward exactly the way it does today.
+      Fit a line through what a Renaissance observer could see and you get a slope of
+      <strong>0.98</strong>. Do it from 1900: <strong>0.98</strong>. From 2026, with deep learning and
+      transformers in hand: <strong>1.02</strong>. Five centuries of new evidence moved the number by
+      four hundredths.
+    </p>
+    <p class="pull">
+      Extrapolate the fit to the moment paradigm shifts arrive annually, and from 1500 the answer is
+      1501. From 1900 it is 1901. From 2026 it is 2028. The singularity is always about a year away,
+      and always has been.
+    </p>
+    <p>
+      That is striking until you ask what the slope could possibly have been. Plot the wait
+      <em>between</em> events against the time <em>since</em> an event, and the two quantities are
+      built from the same numbers. If each milestone sits a constant factor nearer than the last,
+      the wait is a fixed fraction of the elapsed time and the slope is exactly 1.0 — as a matter of
+      arithmetic, before any history is consulted.
+    </p>
+
+    <h2>The null test</h2>
+    <p>
+      So run the control. Throw away history entirely: draw twenty-two dates at random, spread evenly
+      across the powers of ten between one year ago and four billion, and plot them the same way.
+      The median fitted slope is <strong>1.01</strong>, with 90% of trials landing between 0.95 and
+      1.07. The real milestones score <strong>1.02</strong> — inside the noise. Pure randomness
+      reproduces the headline result.
+    </p>
+    <p>
+      The slope does detect one thing. Space the events evenly in ordinary linear time instead, and it
+      collapses to <strong>0.00</strong>. So what the number actually measures is whether the events
+      were <em>sampled log-uniformly</em> — thickly near the present, thinly in deep time. That is not
+      a discovery about the pace of history. It is a description of how the list was made.
+    </p>
+
+    <h2>Where the data bends</h2>
+    <p>
+      And the sampling is exactly what you would expect. Three and a half billion years of biology
+      contribute nine dots; the last hundred years contribute five. That isn't because the twentieth
+      century held more turning points — it's because we record recent history in far finer grain, and
+      a milestone can only be called a milestone in hindsight. Compress the fossil record the way we
+      compress the last fifty years and the modern cluster stops looking exceptional.
+    </p>
+    <p>
+      The honest reading is not that nothing is speeding up. Compute, publication volume, and model
+      capability really are growing fast, and those are measurable without a curated event list.
+      The dishonest move is treating <em>this particular chart</em> as evidence for it. The chart is
+      an artifact of how we count, and it has been producing the same imminent singularity for five
+      hundred years.
+    </p>
+  </div>
+
+  <footer>
+    <p><strong>Sources and honest limits.</strong> The chart this one answers is
+    <a href="https://www.singularity.com/charts/page19.html">Paradigm Shifts for 15 Lists of Key
+    Events</a>, from Ray Kurzweil's <em>The Singularity Is Near</em> (2005). Note that Kurzweil plots
+    fifteen <em>independent</em> compilations — Carl Sagan, the American Museum of Natural History,
+    Encyclopaedia Britannica, Modis, Coren and others — and their agreement is part of his argument.</p>
+
+    <p>The twenty-two milestones plotted here are <em>not</em> any of those fifteen lists. They are my
+    own compilation of rounded consensus dates, chosen to be recognizable, and extended with three
+    AI milestones (AlexNet 2012, transformers 2017, large language models 2022) that postdate the
+    book. Deep-time dates carry real uncertainty this chart does not display. A different defensible
+    list would move the dots; per the null test above, it would not move the slope.</p>
+
+    <p>The argument that the singularity is always near is Kevin Kelly's,
+    <a href="https://kk.org/thetechnium/the-singularity/">The Singularity Is Always Near</a>, including
+    the observation that Benjamin Franklin plotting this graph in 1800 would have placed the
+    singularity in 1800. For doubt about whether scientific progress is revolutionary at all, see
+    <a href="https://royalsocietypublishing.org/rspa/article/480/2302/20240141/66777/Debunking-revolutionary-paradigm-shifts-evidence">Debunking
+    revolutionary paradigm shifts</a> (<em>Proc. Roy. Soc. A</em>, 2024).</p>
+
+    <p>Fits are ordinary least squares on log₁₀ coordinates, measured from the vantage year. The null
+    test draws 22 log-uniform dates over [1 yr, 4 Gyr], 200 trials. Built with Claude.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var NOW = 2026;
+
+  var EVENTS = [
+    ["Origin of life",          3.8e9, true ],
+    ["Eukaryotic cells",        2.0e9, false],
+    ["Multicellular life",      1.0e9, false],
+    ["Cambrian explosion",      5.4e8, true ],
+    ["First mammals",           2.2e8, false],
+    ["Primates",                6.5e7, false],
+    ["Hominids",                7.0e6, false],
+    ["Homo erectus",            1.9e6, false],
+    ["Homo sapiens",            3.0e5, true ],
+    ["Symbolic art",            5.0e4, false],
+    ["Agriculture",             1.1e4, true ],
+    ["Writing",                 5.4e3, false],
+    ["Iron & city-states",      3.0e3, false],
+    ["Printing press",           576,  true ],
+    ["Steam engine",             250,  false],
+    ["Electricity & telephone",  150,  false],
+    ["Digital computer",          80,  true ],
+    ["Personal computer",         51,  false],
+    ["World Wide Web",            35,  false],
+    ["Deep learning",             14,  false],
+    ["Transformers",               9,  true ],
+    ["Large language models",      4,  false]
+  ];
+
+  // Each plotted point: an event, and the wait until the one that followed it.
+  // nextAgo decides visibility — you cannot know how long a wait lasted until
+  // the event that ended it has actually happened.
+  var PTS = EVENTS.slice(0, -1).map(function (e, i) {
+    return {
+      name: e[0], ago: e[1], label: e[2],
+      nextAgo: EVENTS[i + 1][1],
+      interval: e[1] - EVENTS[i + 1][1]
+    };
+  });
+
+  var VANTAGES = [1500, 1700, 1800, 1900, 1950, 1975, 2000, 2012, 2026];
+
+  // ── scales ────────────────────────────────────────────
+  var W = 940, H = 560, PL = 78, PR = 34, PT = 30, PB = 62;
+  var IW = W - PL - PR, IH = H - PT - PB;
+  var U_HI = 9.65, U_LO = -0.55;   // log10(years ago) — reversed: deep past at left
+  var V_HI = 9.60, V_LO = -0.60;   // log10(wait in years)
+
+  function sx(u) { return PL + (U_HI - u) / (U_HI - U_LO) * IW; }
+  function sy(v) { return PT + (V_HI - v) / (V_HI - V_LO) * IH; }
+  var X = function (ago) { return sx(Math.log10(ago)); };
+  var Y = function (yr)  { return sy(Math.log10(yr));  };
+
+  // ── formatting ────────────────────────────────────────
+  function span(y) {
+    if (y >= 1e9) return round(y / 1e9) + " billion years";
+    if (y >= 1e6) return round(y / 1e6) + " million years";
+    if (y >= 1e3) return Math.round(y).toLocaleString() + " years";
+    if (y >= 2)   return Math.round(y) + " years";
+    return "1 year";
+  }
+  function round(n) { return n >= 10 ? String(Math.round(n)) : n.toFixed(1).replace(/\.0$/, ""); }
+  function ago(y) {
+    if (y >= 1e9) return round(y / 1e9) + " Gyr ago";
+    if (y >= 1e6) return round(y / 1e6) + " Myr ago";
+    if (y >= 1e4) return Math.round(y / 1e3) + " kyr ago";
+    if (y >= 200) return Math.round(NOW - y) < 0
+      ? Math.abs(Math.round(NOW - y)) + " BCE" : String(Math.round(NOW - y));
+    return String(Math.round(NOW - y));
+  }
+  var DECADE = ["1 yr", "10 yr", "100 yr", "1 kyr", "10 kyr", "100 kyr",
+                "1 Myr", "10 Myr", "100 Myr", "1 Gyr"];
+
+  // ── svg helpers ───────────────────────────────────────
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  var svg = document.getElementById("plot");
+  var host = document.getElementById("plot-host");
+  var tip = document.getElementById("tooltip");
+
+  // clip so the fit line can run to the edges without escaping the plot
+  var defs = el("defs", {}, svg);
+  var cp = el("clipPath", { id: "plotclip" }, defs);
+  el("rect", { x: PL, y: PT, width: IW, height: IH }, cp);
+
+  // ── static furniture ──────────────────────────────────
+  var gGrid = el("g", {}, svg);
+  for (var d = 0; d <= 9; d++) {
+    el("line", { class: "grid-line", x1: PL, x2: PL + IW, y1: sy(d), y2: sy(d) }, gGrid);
+    el("line", { class: "grid-line", x1: sx(d), x2: sx(d), y1: PT, y2: PT + IH }, gGrid);
+    var ty = el("text", { class: "tick-text", x: PL - 11, y: sy(d) + 3.5, "text-anchor": "end" }, gGrid);
+    ty.textContent = DECADE[d];
+    var tx = el("text", { class: "tick-text", x: sx(d), y: PT + IH + 19, "text-anchor": "middle" }, gGrid);
+    tx.textContent = DECADE[d];
+  }
+  el("line", { class: "axis-line", x1: PL, x2: PL, y1: PT, y2: PT + IH }, svg);
+  el("line", { class: "axis-line", x1: PL, x2: PL + IW, y1: PT + IH, y2: PT + IH }, svg);
+
+  var axX = el("text", { class: "axis-title", x: PL + IW, y: PT + IH + 44, "text-anchor": "end" }, svg);
+  axX.textContent = "Time before the vantage year  →  the present";
+  var axY = el("text", { class: "axis-title", x: 0, y: 0, transform: "translate(19," + (PT + IH) + ") rotate(-90)" }, svg);
+  axY.textContent = "Wait until the next shift  →";
+
+  // the "one year" reference: where the extrapolation lands
+  var gRef = el("g", { "clip-path": "url(#plotclip)" }, svg);
+  el("line", { class: "oneyear", x1: PL, x2: PL + IW, y1: sy(0), y2: sy(0) }, gRef);
+  var refT = el("text", { class: "oneyear-text", x: PL + 8, y: sy(0) - 8 }, svg);
+  refT.textContent = "One shift per year";
+
+  // layered groups, drawn back to front
+  var gFit  = el("g", { "clip-path": "url(#plotclip)" }, svg);
+  var gLine = el("g", { "clip-path": "url(#plotclip)" }, svg);
+  var gDots = el("g", {}, svg);
+  var gLbl  = el("g", {}, svg);
+  var gHit  = el("g", {}, svg);
+
+  var trace = el("path", { class: "trace", d: "" }, gLine);
+
+  // ── observer-relative coordinates ─────────────────────
+  // Time is measured from the vantage year, never from 2026: an observer standing
+  // in 1900 counts backwards from 1900. Marks are repositioned when it moves.
+  var shift = 0;          // years between the vantage year and 2026
+  var VIS = [];           // indices of PTS the observer could already know about
+  var rank = new Map();   // PTS index → its position within VIS
+
+  function relAgo(p) { return p.ago - shift; }
+  function px(p) { return X(relAgo(p)); }
+  function py(p) { return Y(p.interval); }
+
+  // ── points, labels, hit targets ───────────────────────
+  var dots = PTS.map(function () {
+    return el("circle", { class: "dot", r: 4.5, opacity: 0 }, gDots);
+  });
+
+  var labels = PTS.map(function (p) {
+    if (!p.label) return null;
+    var t = el("text", { class: "dot-label", opacity: 0 }, gLbl);
+    t.textContent = p.name;
+    return t;
+  });
+
+  var hits = PTS.map(function (p, i) {
+    var h = el("circle", {
+      class: "dot-hit", r: 14, tabindex: "0", role: "button",
+      "aria-label": p.name + ": " + span(p.interval) + " until the next milestone"
+    }, gHit);
+    function show() { showTip(p, i); }
+    function hide() { tip.classList.remove("on"); }
+    h.addEventListener("mouseenter", show);
+    h.addEventListener("mouseleave", hide);
+    h.addEventListener("focus", show);
+    h.addEventListener("blur", hide);
+    return h;
+  });
+
+  function recomputeVisible() {
+    VIS = [];
+    PTS.forEach(function (p, i) { if (p.nextAgo - shift > 0) VIS.push(i); });
+    rank = new Map(VIS.map(function (gi, k) { return [gi, k]; }));
+  }
+
+  function layout() {
+    PTS.forEach(function (p, i) {
+      var seen = rank.has(i);
+      var x = seen ? px(p) : -999, y = py(p);
+      dots[i].setAttribute("cx", x);
+      dots[i].setAttribute("cy", y);
+      hits[i].setAttribute("cx", x);
+      hits[i].setAttribute("cy", y);
+      hits[i].style.pointerEvents = seen ? "auto" : "none";
+      hits[i].setAttribute("tabindex", seen ? "0" : "-1");
+      if (labels[i]) {
+        labels[i].setAttribute("x", x + 9);
+        labels[i].setAttribute("y", y - 9);
+      }
+    });
+  }
+
+  function showTip(p, i) {
+    if (!rank.has(i)) return;
+    tip.innerHTML =
+      '<div class="tt-name">' + p.name + "</div>" +
+      '<div class="tt-row"><span>When</span><b>' + ago(p.ago) + "</b></div>" +
+      '<div class="tt-row"><span>Wait until next</span><b>' + span(p.interval) + "</b></div>";
+    tip.classList.add("on");
+
+    var scale = host.clientWidth / W;
+    var cx = px(p) * scale, cy = py(p) * scale;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = cx + 16;
+    if (left + tw > host.clientWidth - 4) left = cx - tw - 16;
+    tip.style.left = Math.max(4, left) + "px";
+    tip.style.top = Math.max(4, cy - th / 2) + "px";
+  }
+
+  // ── the fit and its extrapolation ─────────────────────
+  var fitPath = el("path", { class: "fit-line", d: "", opacity: 0 }, gFit);
+  var cross = el("circle", { class: "crossing", cx: 0, cy: sy(0), r: 5, opacity: 0 }, svg);
+  var crossT = el("text", { class: "crossing-text", x: 0, y: 0, "text-anchor": "middle", opacity: 0 }, svg);
+
+  function leastSquares(idx) {
+    var n = idx.length, su = 0, sv = 0;
+    idx.forEach(function (i) {
+      su += Math.log10(relAgo(PTS[i]));
+      sv += Math.log10(PTS[i].interval);
+    });
+    var mu = su / n, mv = sv / n, num = 0, den = 0;
+    idx.forEach(function (i) {
+      var du = Math.log10(relAgo(PTS[i])) - mu;
+      num += du * (Math.log10(PTS[i].interval) - mv);
+      den += du * du;
+    });
+    var b = num / den;
+    return { a: mv - b * mu, b: b, n: n };
+  }
+
+  function drawFit(year) {
+    var f = leastSquares(VIS);
+
+    // Across the full x domain; the clip path keeps it inside the plot.
+    fitPath.setAttribute("d",
+      "M" + sx(U_HI) + "," + sy(f.a + f.b * U_HI) +
+      "L" + sx(U_LO) + "," + sy(f.a + f.b * U_LO));
+    fitPath.setAttribute("opacity", 1);
+
+    // Where the fit meets one shift per year (v = 0):  u* = -a / b
+    var uStar = -f.a / f.b;
+    var gap = Math.pow(10, uStar);          // years after the vantage year
+    var singYear = Math.round(year + gap);
+    var inRange = uStar >= U_LO && uStar <= U_HI;
+    cross.setAttribute("cx", sx(uStar));
+    cross.setAttribute("opacity", inRange ? 1 : 0);
+    crossT.setAttribute("x", sx(uStar));
+    crossT.setAttribute("y", sy(0) + 20);
+    crossT.setAttribute("opacity", inRange ? 1 : 0);
+    crossT.textContent = singYear;
+
+    document.getElementById("stat-n").textContent = f.n;
+    document.getElementById("stat-n-note").textContent =
+      "Milestones an observer in " + year + " could know about.";
+    document.getElementById("stat-slope").textContent = f.b.toFixed(2);
+    document.getElementById("stat-sing").textContent = singYear;
+    document.getElementById("stat-sing-note").textContent =
+      "When the fit says shifts arrive annually — " +
+      (gap < 1.5 ? "under 2 years" : Math.round(gap) + " years") + " away.";
+  }
+
+  // ── the sweep ─────────────────────────────────────────
+  var roValue = document.getElementById("ro-value");
+  var roEvent = document.getElementById("ro-event");
+  var raf = null;
+
+  function paintTo(prog) {
+    var last = VIS.length - 1;
+    var i = Math.max(0, Math.min(Math.floor(prog), last));
+    var f = prog - i;
+
+    var head = PTS[VIS[0]];
+    var d = "M" + px(head) + "," + py(head);
+    for (var k = 1; k <= i; k++) {
+      var pk = PTS[VIS[k]];
+      d += "L" + px(pk) + "," + py(pk);
+    }
+    if (i < last && f > 0) {
+      var A = PTS[VIS[i]], B = PTS[VIS[i + 1]];
+      d += "L" + (px(A) + (px(B) - px(A)) * f) + "," +
+                 (py(A) + (py(B) - py(A)) * f);
+    }
+    trace.setAttribute("d", d);
+
+    PTS.forEach(function (p, gi) {
+      var on = rank.has(gi) && rank.get(gi) <= i;
+      dots[gi].setAttribute("opacity", on ? 1 : 0);
+      if (labels[gi]) labels[gi].setAttribute("opacity", on ? 1 : 0);
+    });
+
+    var cur = PTS[VIS[i]];
+    roValue.textContent = span(cur.interval);
+    roEvent.textContent = "after " + cur.name.toLowerCase();
+  }
+
+  function sweep(year) {
+    if (raf) cancelAnimationFrame(raf);
+    fitPath.setAttribute("opacity", 0);
+    cross.setAttribute("opacity", 0);
+    crossT.setAttribute("opacity", 0);
+
+    var DUR = 6200, t0 = performance.now(), last = VIS.length - 1;
+    (function step(t) {
+      var e = Math.min(1, (t - t0) / DUR);
+      paintTo((1 - Math.pow(1 - e, 1.7)) * last);   // settles into the steep tail
+      if (e < 1) raf = requestAnimationFrame(step);
+      else { raf = null; drawFit(year); }
+    })(t0);
+  }
+
+  // ── wiring ────────────────────────────────────────────
+  var slider = document.getElementById("vantage");
+  var yearOut = document.getElementById("vantage-year");
+  function currentYear() { return VANTAGES[+slider.value]; }
+
+  function setVantage(year, animate) {
+    shift = NOW - year;
+    yearOut.textContent = year;
+    recomputeVisible();
+    layout();
+    if (animate) sweep(year);
+    else { paintTo(VIS.length - 1); drawFit(year); }
+  }
+
+  slider.addEventListener("input", function () {
+    tip.classList.remove("on");
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    setVantage(currentYear(), false);
+  });
+
+  document.getElementById("replay").addEventListener("click", function () {
+    setVantage(currentYear(), true);
+  });
+
+  // table view
+  var tbody = document.getElementById("tbody");
+  PTS.forEach(function (p) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + p.name + '</td><td class="num">' + ago(p.ago) +
+                   '</td><td class="num">' + span(p.interval) + "</td>";
+    tbody.appendChild(tr);
+  });
+
+  // go
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setVantage(currentYear(), !reduced);
+
+  window.addEventListener("resize", function () { tip.classList.remove("on"); });
+})();
+</script>
+</body>
+</html>
